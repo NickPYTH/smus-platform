@@ -1,0 +1,8 @@
+# Прод: HTTPS, если в ./certs лежат fullchain.pem и privkey.pem.
+# Локальный docker compose этот файл не подключает.
+services:
+  nginx:
+    ports:
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro

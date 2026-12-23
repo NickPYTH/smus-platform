@@ -5,5 +5,5 @@ cd /opt/smus
 git fetch origin prod
 git checkout prod
 git reset --hard origin/prod
-docker compose up -d --build --remove-orphans
-docker compose ps
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --remove-orphans
+docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
