@@ -1,0 +1,25 @@
+name: Deploy prod
+
+on:
+  push:
+    branches: [prod]
+
+concurrency:
+  group: prod-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        env:
+          SSH_KEY: ${{ secrets.SMUS_SSH_KEY }}
+          SSH_HOST: ${{ secrets.SMUS_SSH_HOST }}
+        run: |
+          test -n "$SSH_KEY"
+          test -n "$SSH_HOST"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new "root@${SSH_HOST}" "bash /opt/smus/deploy/prod.sh"

@@ -74,7 +74,7 @@ services:
 
   worker:
     <<: *backend
-    command: celery -A config worker --loglevel=info --concurrency=2
+    command: celery -A config worker --loglevel=info --concurrency=${CELERY_CONCURRENCY:-2}
     depends_on:
       setup: { condition: service_completed_successfully }
 
