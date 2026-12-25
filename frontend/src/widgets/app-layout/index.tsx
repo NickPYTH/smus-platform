@@ -128,7 +128,9 @@ export const AppLayout = () => {
           <Outlet />
         </main>
         <footer className="footer">
-          <span>СМУС · демоверсия</span>
+          <span>
+            СМУС · демоверсия · <a href="/terms">Соглашение</a> · <a href="/privacy">Конфиденциальность</a>
+          </span>
           <Button type="link" size="small" onClick={() => navigate('/next')}>
             Что дальше
           </Button>

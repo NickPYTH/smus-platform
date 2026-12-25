@@ -76,6 +76,11 @@ export const ProfilePage = () => {
           </Panel>
         )}
       </div>
+      <p className="profile-legal">
+        <a href="/terms">Пользовательское соглашение</a>
+        {' · '}
+        <a href="/privacy">Политика конфиденциальности</a>
+      </p>
     </>
   );
 };

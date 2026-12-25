@@ -1801,6 +1801,14 @@ ol {
   font-size: 26px;
 }
 
+.welcome__legal,
+.profile-legal {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
 .demo-entry {
   margin-top: 22px;
   padding-top: 20px;

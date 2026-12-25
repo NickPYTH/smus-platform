@@ -81,6 +81,10 @@ export const WelcomePage = () => {
           />
           <h2>{tab === 'register' ? 'Присоединиться к СМУС' : 'С возвращением'}</h2>
           {tab === 'register' ? <RegisterForm /> : <LoginForm />}
+          <p className="welcome__legal">
+            Регистрируясь, вы принимаете <a href="/terms">пользовательское соглашение</a> и{' '}
+            <a href="/privacy">политику конфиденциальности</a>.
+          </p>
           <DemoEntry />
         </div>
       </section>

@@ -46,7 +46,7 @@ LLM_MODEL=название-модели
 - `dev` — рабочая ветка.
 - `prod` — боевая. Пуш в `prod` запускает GitHub Actions и обновляет сервер.
 
-На сервере код лежит в `/opt/smus`, секреты — в `/opt/smus/.env` (в git не попадает). Сертификат HTTPS лежит в `/opt/smus/certs` и в git не попадает. Сайт: https://smus-gts.ru и https://www.smus-gts.ru. Запрос по HTTP на эти имена перенаправляется на HTTPS. По IP сайт по-прежнему открывается по HTTP на порту 80.
+На сервере код лежит в `/opt/smus`, секреты — в `/opt/smus/.env` (в git не попадает). Сертификат HTTPS лежит в `/opt/smus/certs` и в git не попадает. Сайт: https://smus-gts.ru и https://www.smus-gts.ru. Пользовательское соглашение: https://smus-gts.ru/terms. Политика конфиденциальности: https://smus-gts.ru/privacy. Запрос по HTTP на эти имена перенаправляется на HTTPS. По IP сайт по-прежнему открывается по HTTP на порту 80.
 
 UI Hinata на том же сервере открывается по https://team.smus-gts.ru. Nginx СМУС проксирует этот адрес на локальные порты Hinata: страницы на 3456, `/api/` на 3356. Сертификат для этого имени выпускает Let's Encrypt и хранится в `/etc/letsencrypt`.
 
